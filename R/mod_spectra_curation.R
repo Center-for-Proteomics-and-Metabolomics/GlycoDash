@@ -145,9 +145,7 @@ mod_spectra_curation_ui <- function(id) {
                       The cut-offs will be set at a chosen percentile of the sum 
                       intensities and passing analyte percentages in all spectra, 
                       except for those belonging to sample types that you choose 
-                      to exclude from the assessment. For example, when the 
-                      chosen percentile is 5, then the lowest 5% of all spectra 
-                      will fail curation.
+                      to exclude from the assessment.
                       "
                     ),
                     trigger = "hover",
@@ -167,7 +165,10 @@ mod_spectra_curation_ui <- function(id) {
                     "intensity and its percentage of passing analytes.",
                     "Cut-off values are calculated for both of these parameters.",
                     "The way this calculation is performed depends on the chosen",
-                    "spectra curation method."
+                    "spectra curation method.",
+                    "Calibrated spectra pass when both values meet or exceed their",
+                    "cut-offs. Spectra with zero sum intensity and 0% passing",
+                    "analytes fail even when both cut-offs are zero."
                   )),
                   shinyWidgets::awesomeRadio(
                     ns("curation_method"),

@@ -3,6 +3,7 @@
 - Various bux fixes.
 
 ## Changed
+- Spectra with zero sum intensity and 0% passing analytes now fail spectra curation even when both cut-offs are zero.
 - Label protein concentration columns in ng/mL.
 
 
