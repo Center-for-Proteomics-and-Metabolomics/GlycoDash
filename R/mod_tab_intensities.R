@@ -43,12 +43,12 @@ mod_tab_intensities_server <- function(id, data, traits) {
       req(data)
       data_to_plot <- data %>%
         dplyr::select(
-          sample_name, sample_type, sample_id, tidyselect::starts_with(paste0(cluster, "_")),
+          sample_name, sample_type, sample_id,
+          tidyselect::all_of(c(paste0(cluster, "_sum_intensity"), traits)),
           tidyselect::any_of("group") # specific Ig data
         ) %>% 
         tidyr::pivot_longer(
-          cols = tidyselect::matches(paste0(cluster, "_")) & 
-                 !tidyselect::matches(paste0(cluster, "_sum_intensity")),
+          cols = tidyselect::all_of(traits),
           names_to = "trait", values_to = "relative_abundance"
         ) %>% 
         dplyr::mutate(trait = factor(trait, levels = unique(trait)))

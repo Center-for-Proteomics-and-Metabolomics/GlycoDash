@@ -1,5 +1,7 @@
 # This file contains constant values, such as masses of isotopes.
 
+PROTEIN_QUANTITY_SUFFIX <- "_quantity_ng-per-mL"
+
 
 # Nested list with isotopes data.
 # Masses apply to neutral atoms.
