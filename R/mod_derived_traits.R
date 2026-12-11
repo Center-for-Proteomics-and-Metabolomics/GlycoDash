@@ -1107,7 +1107,7 @@ mod_derived_traits_server <- function(
           results_quantitation$data_with_quantities()
         ) %>% 
           dplyr::relocate(
-            tidyselect::contains("_quantity"), 
+            tidyselect::ends_with(PROTEIN_QUANTITY_SUFFIX, ignore.case = FALSE),
             .after = tidyselect::contains("_sum_intensity")
           )
       } else {
@@ -1160,10 +1160,10 @@ mod_derived_traits_server <- function(
       columns <- colnames(data_with_traits())
       # Use map to create a list of trait names for each cluster
       cluster_traits <- purrr::map(clusters(), function(cluster) {
-        substring <- paste0(cluster, "_")
         columns[
-          grepl(substring, columns) & !grepl("_sum_intensity", columns) &
-          !grepl("_quantity_ng", columns)
+          startsWith(columns, paste0(cluster, "_")) &
+          !endsWith(columns, "_sum_intensity") &
+          !endsWith(columns, PROTEIN_QUANTITY_SUFFIX)
         ]
       })
       # Turn into a named list

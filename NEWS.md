@@ -1,4 +1,13 @@
-# v.12.3
+# v1.12.4
+## Fixed
+- Various bux fixes.
+
+## Changed
+- Spectra with zero sum intensity and 0% passing analytes now fail spectra curation even when both cut-offs are zero.
+- Label protein concentration columns in ng/mL.
+
+
+# v1.12.3
 ## Fixed
 - Data import: bug fixes in merging GlyCounter data with Skyline data.
 

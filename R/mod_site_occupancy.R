@@ -331,7 +331,7 @@ mod_site_occupancy_server <- function(
           results_quantitation$data_with_quantities(), site_occupancy()
         ) %>%
           dplyr::relocate(
-            tidyselect::contains("_quantity"),
+            tidyselect::ends_with(PROTEIN_QUANTITY_SUFFIX, ignore.case = FALSE),
             .after = tidyselect::contains("sum_intensity")
           )
       } else {

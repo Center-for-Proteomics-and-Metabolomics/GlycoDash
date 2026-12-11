@@ -504,8 +504,9 @@ mean_plus_SD <- function(x, SD_factor, na.rm) {
 #'
 #' @description
 #' This function performs spectra curation on mass spectrometry data.
-#' All spectra with sum intensities and percentages of passing analytes above
-#' the cut-off values pass spectra curation.
+#' Calibrated spectra pass when both their sum intensity and percentage of
+#' passing analytes meet or exceed the corresponding cut-offs. Spectra with
+#' zero sum intensity and zero percent passing analytes always fail curation.
 #'
 #' @param checked_data The return value of
 #'   \code{\link{check_analyte_quality_criteria_lacytools}} or
@@ -536,7 +537,8 @@ curate_spectra <- function(checked_data, summarized_checks, cut_offs) {
         uncalibrated,
         FALSE,
         passing_analyte_percentage >= cut_off_passing_analyte_percentage &
-          sum_intensity >= cut_off_sum_intensity
+          sum_intensity >= cut_off_sum_intensity &
+          !(sum_intensity == 0 & passing_analyte_percentage == 0)
       )
     ) %>%
     determine_reason_for_failure()
@@ -581,6 +583,8 @@ determine_reason_for_failure <- function(data) {
   with_reasons <- data %>% 
     dplyr::mutate(reason_for_failure = dplyr::case_when(
       uncalibrated ~ "Calibration failed.",
+      sum_intensity == 0 & passing_analyte_percentage == 0 ~
+        "Zero sum intensity and zero percent passing analytes.",
       (
         passing_analyte_percentage < cut_off_passing_analyte_percentage & 
         sum_intensity < cut_off_sum_intensity
@@ -874,6 +878,7 @@ plot_spectra_curation_results <- function(
   my_palette <- c(
     "Yes" = "#3498DB",
     "No, calibration failed." = "#BF9C9C",
+    "No, zero sum intensity and\nzero percent passing analytes." = "#8E44AD",
     "No, percentage of passing\nanalytes and sum\nintensity below cut-offs." = "#660000",
     "No, percentage of passing\nanalytes below\ncut-off." = "#ff0000",
     "No, sum intensity below\ncut-off." = "#ff6600"
@@ -895,6 +900,8 @@ plot_spectra_curation_results <- function(
     dplyr::mutate(
       `Passed curation?` = dplyr::case_when(
         is.na(reason_for_failure) ~ "Yes",
+        reason_for_failure == "Zero sum intensity and zero percent passing analytes." ~
+          "No, zero sum intensity and\nzero percent passing analytes.",
         reason_for_failure == "Percentage of passing analytes and sum intensity below cut-offs." ~ 
           "No, percentage of passing\nanalytes and sum\nintensity below cut-offs.",
         reason_for_failure == "Percentage of passing analytes below cut-off." ~ 

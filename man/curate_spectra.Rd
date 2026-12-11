@@ -26,6 +26,7 @@ The three dataframes given as function arguments joined together,
 }
 \description{
 This function performs spectra curation on mass spectrometry data.
-All spectra with sum intensities and percentages of passing analytes above
-the cut-off values pass spectra curation.
+Calibrated spectra pass when both their sum intensity and percentage of
+passing analytes meet or exceed the corresponding cut-offs. Spectra with
+zero sum intensity and zero percent passing analytes always fail curation.
 }

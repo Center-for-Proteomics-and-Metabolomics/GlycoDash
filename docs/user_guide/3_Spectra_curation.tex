@@ -54,7 +54,8 @@ Three quality criteria can be set for Skyline data:
 \newpage
 \subsection{Spectra curation cut-offs}
 For each sample and glycosylation site in your data, the intensities of all analytes fulfilling the set QC parameters are summed, and the percentage of passing analytes out of all targeted analytes is calculated. 
-Each spectrum will be curated based on these values. 
+Calibrated spectra pass curation when both measurements meet or exceed the corresponding cut-offs.
+Spectra with zero sum intensity and 0\% passing analytes fail curation even when both cut-offs are zero.
 The two available methods for curating the spectra are described below.
 Alternatively, you have the option to skip spectra curation, in which case all spectra will be utilized in subsequent processing steps.
 
@@ -70,8 +71,6 @@ These cut-offs are calculated separately for each glycosylation site.
 	It is possible to include them with a value of zero by unchecking the \menu{Treat uncalibrated spectra as missing values, not zeros} option.
 \end{optionalbox}
 
-During curation, spectra whose percentage of passing analytes and sum intensity exceed or equal the corresponding cut-off values will pass curation.
-These passing spectra will be used for further data processing.
 In the \textsf{Perform spectra curation} box, all spectra are displayed per glycosylation site in an interactive plot, color-coded by sample type.
 The cut-off values are indicated by dashed bars, and the exact cut-off values are displayed below the plot.
 
@@ -90,7 +89,6 @@ When satisfied with the cut-off values, click on \menu{Perform spectra curation}
 \newpage
 \subsubsection{Curate spectra based on percentiles}
 In this scenario, cut-off values are determined at a set percentile based on all measurements associated with a glycosylation site, with the option to exclude a selection of sample types from the calculation.
-Using this method, a fixed proportion of all data (that of the lowest quality) will be excluded from further processing.
 
 \begin{enumerate}[topsep=0pt, itemsep=0pt]
 	\item Choose the percentile at which to set the cut-off values. 

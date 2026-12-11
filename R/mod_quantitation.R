@@ -549,13 +549,13 @@ mod_quantitation_server <- function(
     data_with_quantities <- reactive({
       req(median_quantities())
       quantities_wide <- median_quantities() %>% 
-        dplyr::mutate(protein = paste0(protein, "_quantity")) %>% 
+        dplyr::mutate(protein = paste0(protein, PROTEIN_QUANTITY_SUFFIX)) %>%
         tidyr::pivot_wider(names_from = protein, values_from = quantity)
       
       data_with_quantities <- normalized_data_wide() %>% 
         dplyr::left_join(quantities_wide) %>% 
         dplyr::relocate(
-          tidyselect::contains("_quantity"), 
+          tidyselect::ends_with(PROTEIN_QUANTITY_SUFFIX, ignore.case = FALSE),
           .after = tidyselect::contains("_sum_intensity")
         )
       
