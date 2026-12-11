@@ -219,7 +219,7 @@ summarize_peptides_quality <- function(
 peptides_quality_plot <- function(peptides_quality_summary) {
   
   plot <- ggplot2::ggplot(peptides_quality_summary, ggplot2::aes(
-    x = charge, y = passing_percentage,
+    x = factor(charge), y = passing_percentage,
     text = paste0(
       "\nPeptide: ",
       cluster,
@@ -249,7 +249,7 @@ peptides_quality_plot <- function(peptides_quality_summary) {
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       legend.position = "none"
     ) +
-    ggplot2::labs(x = "", y = "Passing percentage")  + 
+    ggplot2::labs(x = "Charge state", y = "Passing percentage")  + 
     ggplot2::scale_y_continuous(limits = c(0, 100))
   
   return(plot)
